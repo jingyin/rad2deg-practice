@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radian ↔ Degree Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Radian ↔ Degree Practice</h1>
+
+        <div class="practice-section">
+            <div class="score">Score: <span id="score">0</span> / <span id="total">0</span></div>
+
+            <div id="question" class="question"></div>
+            <div class="timer-bar">
+                <div id="timerFill" class="timer-fill"></div>
+            </div>
+
+            <div class="answer-section">
+                <div class="answer-input-wrapper">
+                    <input type="text" id="answer" placeholder="Your answer" autocomplete="off">
+                    <div class="input-hint">For radians: enter fraction of π (e.g., 1/4, 2/3)</div>
+                </div>
+                <button id="checkAnswer">Check</button>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div class="history-section">
+            <h2>Session History</h2>
+            <div id="history" class="history"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
