@@ -13,7 +13,8 @@ Created after a fellow student in the MathAcademy Discord mentioned struggling w
 - **Visual timer**: Progress bar shows time remaining for full credit
 - **Simple input**: For radian answers, just enter the fraction of π (e.g., `1/6`, `2/3`)
 - **Session history**: Track your attempts and see which problems you missed
-- **Common angles**: Practice with multiples of π/6 (30° increments)
+- **Smart question selection**: Avoids repeating questions you've recently answered correctly
+- **Common angles**: Practice with standard angles (multiples of π/6 and π/4)
 
 ## Usage
 
@@ -25,14 +26,18 @@ Open `index.html` in a browser. No build step or dependencies required.
 |---------|---------|
 | 0° | 0 |
 | 30° | π/6 |
+| 45° | π/4 |
 | 60° | π/3 |
 | 90° | π/2 |
 | 120° | 2π/3 |
+| 135° | 3π/4 |
 | 150° | 5π/6 |
 | 180° | π |
 | 210° | 7π/6 |
+| 225° | 5π/4 |
 | 240° | 4π/3 |
 | 270° | 3π/2 |
 | 300° | 5π/3 |
+| 315° | 7π/4 |
 | 330° | 11π/6 |
 | 360° | 2π |

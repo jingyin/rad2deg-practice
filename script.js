@@ -55,18 +55,23 @@ function formatRadians(numerator, denominator) {
     return `${numerator}π/${denominator}`;
 }
 
-// All angles as multiples of pi/6 from 0 to 2pi
-// n * pi/6 where n = 0, 1, 2, ..., 12
+// All angles as multiples of pi/12 from 0 to 2pi, but only keep
+// those that simplify to nice denominators (1, 2, 3, 4, 6)
+// This excludes angles like pi/12, 5pi/12, etc. (15°, 75°, etc.)
 const angles = [];
-for (let n = 0; n <= 12; n++) {
-    const rad = n * Math.PI / 6;
-    const deg = n * 30; // 180/6 = 30 degrees per step
+const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+const niceDenominators = new Set([1, 2, 3, 4, 6]);
 
-    // Simplify the fraction n/6
-    const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
-    const g = gcd(n, 6);
+for (let n = 0; n <= 24; n++) {
+    const g = gcd(n, 12);
+    const den = 12 / g;
+
+    // Skip if denominator is 12 (i.e., n and 12 are coprime)
+    if (!niceDenominators.has(den)) continue;
+
+    const rad = n * Math.PI / 12;
+    const deg = n * 15;
     const num = n / g;
-    const den = 6 / g;
 
     angles.push({
         rad: rad,
@@ -137,16 +142,39 @@ function formatPiMultiple(numerator, denominator) {
     return `${numerator}/${denominator}`;
 }
 
+// Get the last N questions answered with full credit
+function getRecentFullCreditQuestions(n) {
+    return history
+        .filter(item => item.result === 'correct')
+        .slice(0, n)
+        .map(item => item.question);
+}
+
 function generateQuestion() {
-    const angle = angles[Math.floor(Math.random() * angles.length)];
-    const convertToRad = Math.random() < 0.5;
+    const recentFullCredit = getRecentFullCreditQuestions(10);
+    let angle, convertToRad, questionText;
+    let attempts = 0;
+    const maxAttempts = 50; // Prevent infinite loop
+
+    // Keep generating until we get a question not in recent full credit list
+    do {
+        angle = angles[Math.floor(Math.random() * angles.length)];
+        convertToRad = Math.random() < 0.5;
+
+        if (convertToRad) {
+            questionText = `Convert ${angle.deg}° to radians`;
+        } else {
+            questionText = `Convert ${angle.radDisplay} rad to degrees`;
+        }
+        attempts++;
+    } while (recentFullCredit.includes(questionText) && attempts < maxAttempts);
 
     if (convertToRad) {
         // For deg->rad, expect answer as multiple of pi (e.g., "1/4" for π/4)
         const expectedFraction = formatPiMultiple(angle.numerator, angle.denominator);
         currentQuestion = {
             type: 'toRad',
-            questionText: `Convert ${angle.deg}° to radians`,
+            questionText: questionText,
             displayAnswer: `${expectedFraction}π`,
             answer: angle.numerator / angle.denominator, // The coefficient of pi
             inputValue: angle.deg
@@ -155,7 +183,7 @@ function generateQuestion() {
     } else {
         currentQuestion = {
             type: 'toDeg',
-            questionText: `Convert ${angle.radDisplay} rad to degrees`,
+            questionText: questionText,
             displayAnswer: `${angle.deg}°`,
             answer: angle.deg,
             inputValue: angle.radDisplay
