@@ -82,6 +82,12 @@ for (let n = 0; n <= 24; n++) {
     });
 }
 
+// Detect mobile device
+function isMobile() {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+        || window.innerWidth <= 600;
+}
+
 // Practice mode
 let currentQuestion = null;
 let score = 0;
@@ -89,7 +95,7 @@ let total = 0;
 let history = [];
 let questionStartTime = null;
 let timerInterval = null;
-const FULL_CREDIT_TIME = 5000; // 5 seconds for full credit
+const FULL_CREDIT_TIME = isMobile() ? 10000 : 5000; // 10s on mobile, 5s on desktop
 
 const questionEl = document.getElementById('question');
 const answerInput = document.getElementById('answer');
